@@ -1,0 +1,5 @@
+# input already is a tree: MST = whole graph, W = 60
+4 3
+0 1 10
+1 2 20
+2 3 30

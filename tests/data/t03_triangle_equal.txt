@@ -1,0 +1,5 @@
+# all weights equal: MST not unique, total weight is fixed
+3 3
+0 1 7
+1 2 7
+0 2 7

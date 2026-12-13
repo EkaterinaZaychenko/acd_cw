@@ -1,0 +1,2 @@
+# single vertex, no edges
+1 0

@@ -1,0 +1,7 @@
+# negative and zero weights are legal: expected W = -7
+4 5
+0 1 -5
+1 2 -2
+2 3 0
+0 3 4
+0 2 -1
