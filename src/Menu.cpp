@@ -241,13 +241,37 @@ void kruskal::runInteractive() {
                 std::cout << "Exiting.\n";
                 return;
 
-            case 1: {
-                std::cout << "File path: ";
-                std::string path; std::cin >> path;
-                current = readFromFile(path);
-                hasGraph = true;
-                std::cout << "Loaded: n=" << current.vertexCount()
-                    << " m=" << current.edgeCount() << "\n\n";
+                        case 1: {
+                std::cout << "File name (e.g., t04_classic_4v.txt) or full path: ";
+                std::string filename;
+                std::cin >> filename;
+                
+                std::string path = "tests/data/" + filename;
+                bool loaded = false;
+                
+                try {
+                    // Сначала ищем в папке tests/data/
+                    current = readFromFile(path);
+                    std::cout << "[INFO] Loaded from: " << path << "\n";
+                    loaded = true;
+                } catch (const std::exception&) {
+                    // Если не нашли, пробуем путь точно так, как ввел пользователь
+                    try {
+                        current = readFromFile(filename);
+                        std::cout << "[INFO] Loaded from: " << filename << "\n";
+                        loaded = true;
+                    } catch (const std::exception& ex2) {
+                        std::cout << "[ERROR] Could not load file.\n";
+                        std::cout << "Tried: '" << path << "' and '" << filename << "'\n";
+                        std::cout << "Details: " << ex2.what() << "\n\n";
+                    }
+                }
+                
+                if (loaded) {
+                    hasGraph = true;
+                    std::cout << "Graph loaded: n=" << current.vertexCount()
+                        << " m=" << current.edgeCount() << "\n\n";
+                }
                 break;
             }
             case 2: {
