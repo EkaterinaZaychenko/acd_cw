@@ -11,12 +11,12 @@ mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..
 make -j$(nproc)
 
-Windows (VS Developer Command Prompt)
+<d0>###<a1>Windows (VS Developer Command Prompt)
 mkdir build && cd build
 cmake ..
 cmake --build . --config Release
 
-Структура проекта
+�###�Cтруктура проекта
 ├── CMakeLists.txt
 ├── include/
 │   ├── DSU.h          # система непересекающихся множеств
