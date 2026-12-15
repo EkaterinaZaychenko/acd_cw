@@ -1,0 +1,64 @@
+# ¿¿¿¿¿¿¿¿ ¿¿¿¿¿¿¿¿ (MST)
+
+¿¿¿¿¿¿¿¿¿¿ ¿¿¿¿¿¿¿¿¿ ¿¿¿¿¿¿¿¿ ¿¿ C++17 ¿ DSU ¿ STL.
+
+## ¿¿¿¿¿¿
+
+### Linux
+
+```bash
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release ..
+make -j$(nproc)
+```
+
+### Windows (VS Developer Command Prompt)
+
+```cmd
+mkdir build && cd build
+cmake ..
+cmake --build . --config Release
+```
+
+## ¿¿¿¿¿¿
+
+```bash
+./build/main              # ¿¿¿¿¿¿¿¿¿¿¿¿¿ ¿¿¿¿
+./build/main --gen 10 20  # CLI: ¿¿¿¿¿¿¿¿¿¿¿¿¿ ¿ ¿¿¿¿¿¿
+./build/main --file tests/data/t04_classic_4v.txt
+./build/main --benchmark
+./build/main --limits
+```
+
+## ¿¿¿¿¿
+
+```bash
+cd build && ctest --output-on-failure
+```
+
+## ¿¿¿¿¿¿¿¿¿ ¿¿¿¿¿¿¿
+
+```
+¿¿¿ CMakeLists.txt
+¿¿¿ include/
+¿   ¿¿¿ DSU.h          # ¿¿¿¿¿¿¿ ¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿¿ ¿¿¿¿¿¿¿¿
+¿   ¿¿¿ Edge.h         # ¿¿¿¿¿¿¿¿¿ ¿¿¿¿¿
+¿   ¿¿¿ Graph.h        # ¿¿¿¿¿ ¿¿¿¿¿ + ¿¿¿¿¿¿¿¿ ¿¿¿¿¿¿¿¿
+¿   ¿¿¿ MSTResult.h    # ¿¿¿¿¿¿¿¿¿ ¿ ¿¿¿¿¿¿¿¿¿¿¿
+¿   ¿¿¿ GraphIO.h      # ¿¿¿¿-¿¿¿¿¿
+¿   ¿¿¿ Generator.h    # ¿¿¿¿¿¿¿¿¿ ¿¿¿¿¿¿
+¿   ¿¿¿ Timer.h        # ¿¿¿¿¿¿ ¿¿¿¿¿¿¿
+¿   ¿¿¿ Menu.h         # UI / CLI
+¿¿¿ src/               # ¿¿¿¿¿¿¿¿¿¿
+¿¿¿ tests/
+    ¿¿¿ data/          # ¿¿¿¿¿¿¿¿ ¿¿¿¿¿ (.txt)
+    ¿¿¿ stage*_test.cpp
+```
+
+## ¿¿¿¿¿¿ ¿¿¿¿¿¿¿¿ ¿¿¿¿¿
+
+```
+n m
+u v weight
+...
+```
