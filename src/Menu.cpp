@@ -217,6 +217,7 @@ void kruskal::runInteractive() {
             << "|  9. Batch test run (tests/data/)                 |\n"
             << "| 10. Benchmark (time vs size)                     |\n"
             << "| 11. Data volume limits                           |\n"
+            << "| 12. Visualisation                                |\n"
             << "|  0. Exit                                         |\n"
             << "+--------------------------------------------------+\n"
             << "Choice: ";
@@ -357,6 +358,21 @@ void kruskal::runInteractive() {
             case 11:
                 runLimits();
                 break;
+            case 12: {  // Визуализация
+                if (!hasGraph) { std::cout << "No graph loaded.\n\n"; break; }
+                const MSTResult r = current.kruskal();
+
+                // Исходный граф
+                writeDot(current, "graph_before.dot");
+                system("dot -Tpng -Gsize=50,50 -Gdpi=250 graph_before.dot -o graph_before.png");
+
+                // После алгоритма (рёбра MST выделены красным)
+                writeDot(current, "graph_after.dot", &r.treeEdges);
+                system("dot -Tpng -Gsize=50,50 -Gdpi=250 graph_after.dot -o graph_after.png");
+                
+                std::cout << "Saved: graph_before.png, graph_after.png\n\n";
+                break;
+            }
             default:
                 std::cout << "Invalid choice.\n\n";
             }

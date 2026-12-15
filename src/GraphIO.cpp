@@ -6,6 +6,7 @@
 #include <ostream>
 #include <sstream>
 #include <vector>
+#include <algorithm>
 
 namespace kruskal {
 
@@ -123,5 +124,33 @@ namespace kruskal {
         if (!f)
             throw GraphFormatError("write failed: " + path);
     }
+
+    void writeDot(const Graph& g, const std::string& path,
+              const std::vector<Edge>* highlight) {
+    std::ofstream f(path);
+    if (!f) throw std::runtime_error("Cannot open: " + path);
+
+    f << "graph G {\n";
+    f << "  layout=sfdp;\n";             
+    f << "  size=\"50,50!\";\n";         
+    f << "  dpi=250;\n";
+    f << "  overlap=false;\n";
+    f << "  splines=true;\n";
+    f << "  node [shape=circle, style=filled, fillcolor=lightblue, "
+         "width=1.2, fontsize=18, fixedsize=true];\n";
+    f << "  edge [fontsize=14, penwidth=1.2];\n";
+
+    for (const auto& e : g.edges()) {
+        bool isMST = highlight && std::find_if(highlight->begin(),
+                                               highlight->end(),
+                                               [&e](const Edge& h) { return h == e; })
+                                   != highlight->end();
+        f << "  " << e.u << " -- " << e.v
+          << " [label=\"" << e.weight << "\""
+          << (isMST ? ", color=red, penwidth=4.0, fontcolor=red, fontsize=16" : "")
+          << "];\n";
+    }
+    f << "}\n";
+}
 
 } // namespace kruskal
