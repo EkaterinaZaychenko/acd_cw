@@ -1,6 +1,3 @@
-// Menu.cpp - implementation of interactive menu and CLI interface.
-// All UI text is in English to ensure correct display on both Windows (CP866/UTF-8)
-// and Linux terminals without manual codepage switching.
 #include "Menu.h"
 #include "GraphIO.h"
 #include "DSU.h"
@@ -37,8 +34,7 @@ namespace {
         int step = 0;
         double total = 0.0;
 
-        // Фиксированная ширина колонок через printf-style или жёсткий setw+fill.
-        // Здесь используем манипуляторы с явной шириной строки ребра.
+
         std::cout << "\nStep | Edge      | Weight   | Comp before | Action          | Comp after\n";
         std::cout << "-----|-----------|----------|-------------|-----------------|----------\n";
 
@@ -48,11 +44,10 @@ namespace {
             bool added = dsu.unite(e.u, e.v);
             int compAfter = dsu.components();
 
-            // Формируем строку ребра фиксированной ширины 9 символов: "{ u, v}"
             std::ostringstream edgeStr;
             edgeStr << "{" << std::setw(2) << e.u << "," << std::setw(2) << e.v << "}";
             std::string edgeS = edgeStr.str();
-            // Добиваем пробелами до 9 символов, если нужно.
+            // Добиваем пробелами до 9 символов, если нужно
             while (edgeS.size() < 9) edgeS += ' ';
 
             std::cout << std::setw(4) << step
@@ -165,7 +160,6 @@ namespace {
 
     void runLimits() {
         std::cout << "\n=== Data Volume Limits Estimation ===\n";
-        // Empirical constant from stage 6: ~6.5 us per (m * log2(m)).
         const double NORM_S = 6.5e-6;
         const size_t EDGE_BYTES = 16;
 
@@ -194,7 +188,7 @@ namespace {
         std::cout << "- Screen: full edge list feasible only for m < 10^4.\n\n";
     }
 
-} // anonymous namespace
+}
 
 void kruskal::runInteractive() {
     Graph current;
@@ -216,7 +210,7 @@ void kruskal::runInteractive() {
             << "|  2. Enter graph manually (n, m, edges)           |\n"
             << "|  3. Generate random graph                        |\n"
             << "|  4. Show current graph                           |\n"
-            << "|  5. > FIND MST (Kruskal)                         |\n"
+            << "|  5. FIND MST (Kruskal)                           |\n"
             << "|  6. Show step-by-step protocol                   |\n"
             << "|  7. Verify result                                |\n"
             << "|  8. Save result to file                          |\n"

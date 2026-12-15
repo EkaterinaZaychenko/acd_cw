@@ -1,21 +1,19 @@
 // DSU.cpp - реализация системы непересекающихся множеств.
 #include "DSU.h"
 
-#include <algorithm>    // std::fill
-#include <numeric>      // std::iota
+#include <algorithm>    // std::fill для обнуления массива рангов
+#include <numeric>      // std::iota для инициализации массива родителей значениями от 0 до n-1
 #include <stdexcept>
 #include <string>
 
 namespace kruskal {
 
     namespace {
-        // Проверка ДО выделения памяти: вызывается в списке инициализации конструктора.
-        // Если бросить исключение здесь, векторы ещё не созданы -> корректный invalid_argument.
         std::size_t checkedSize(int n) {
             if (n < 0) throw std::invalid_argument("DSU: negative size");
             return static_cast<std::size_t>(n);
         }
-    } // анонимный namespace
+    }
 
     DSU::DSU(int n) : parent_(checkedSize(n)),
         rank_(static_cast<std::size_t>(n), 0),
@@ -30,7 +28,7 @@ namespace kruskal {
 
     int DSU::find(int x) {
         checkIndex(x);
-        // Итеративное сжатие путей: без рекурсии -> нет риска переполнения стека.
+        // Итеративное сжатие путей без рекурсии
         int root = x;
         while (parent_[root] != root) root = parent_[root];
         while (parent_[x] != root) {
@@ -44,7 +42,7 @@ namespace kruskal {
     bool DSU::unite(int a, int b) {
         a = find(a);
         b = find(b);
-        if (a == b) return false;          // уже связаны -> ребро замкнуло бы цикл
+        if (a == b) return false;
         if (rank_[a] < rank_[b]) { int t = a; a = b; b = t; }
         parent_[b] = a;
         if (rank_[a] == rank_[b]) ++rank_[a];

@@ -29,7 +29,7 @@ namespace kruskal {
                 throw std::invalid_argument("Generator: m out of range [0, n*(n-1)/2]");
         }
 
-    } // анонимный namespace
+    }
 
     Graph generate(const GenParams& p) {
         validateParams(p.n, p.m);
@@ -42,7 +42,7 @@ namespace kruskal {
         std::vector<Edge> edges;
         edges.reserve(static_cast<std::size_t>(p.m));
 
-        std::set<std::pair<int, int>> used;   // нормализованные пары -> запрет кратных рёбер
+        std::set<std::pair<int, int>> used;   // нормализуем пары, убираем кратные ребра
         auto addEdge = [&](int u, int v) {
             const int lo = u < v ? u : v, hi = u < v ? v : u;
             used.insert({ lo, hi });
@@ -65,7 +65,6 @@ namespace kruskal {
         const long long maxM = 1LL * p.n * (p.n - 1) / 2;
         if (p.m > maxM * 3 / 5) {
             // Плотный граф: список всех свободных пар + перемешивание
-            // (иначе ожидание уникальной пары растёт как у собирателя купонов).
             std::vector<std::pair<int, int>> free;
             for (int u = 0; u < p.n; ++u)
                 for (int v = u + 1; v < p.n; ++v)
@@ -92,8 +91,6 @@ namespace kruskal {
 
         return Graph(p.n, std::move(edges));
     }
-
-    // ---------- специальные формы ----------
 
     Graph genComplete(int n, unsigned seed, double wMin, double wMax) {
         GenParams p;

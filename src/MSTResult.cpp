@@ -1,4 +1,4 @@
-// MSTResult.cpp - вывод и независимая верификация результата.
+// MSTResult.cpp - вывод и верификация результата
 #include "MSTResult.h"
 #include "Graph.h"
 #include "DSU.h"
@@ -11,7 +11,7 @@ namespace kruskal {
     bool MSTResult::verify(const Graph& g) const {
         const int n = g.vertexCount();
 
-        // 1. Каждое ребро результата должно принадлежать исходному графу.
+        // Каждое ребро результата должно принадлежать исходному графу
         for (const auto& t : treeEdges) {
             bool found = false;
             for (const auto& e : g.edges())
@@ -19,23 +19,23 @@ namespace kruskal {
             if (!found) return false;
         }
 
-        // 2. Ацикличность + подсчёт компонент через СВЕЖИЙ DSU
-        //    (независимо от того DSU, что работал внутри kruskal).
+        // Ацикличность + подсчёт компонент через новый DSU
+        // (независимо от того DSU, что работал внутри kruskal)
         DSU d(n);
         for (const auto& t : treeEdges)
             if (!d.unite(t.u, t.v)) return false;   // цикл в "дереве"!
 
-        // 3. Число рёбер леса = n - components.
+        // Число рёбер леса = n - components.
         if (static_cast<int>(treeEdges.size()) != n - d.components()) return false;
 
-        // 4. Согласованность полей результата.
+        // Согласованность полей результата.
         if (components != d.components()) return false;
         if (spansGraph != (d.components() == 1 && n > 0)) return false;
 
-        // 5. Если заявлено дерево: ровно n-1 ребро.
+        // Если заявлено дерево: ровно n-1 ребро.
         if (spansGraph && static_cast<int>(treeEdges.size()) != n - 1) return false;
 
-        // 6. Пересчёт суммы весов.
+        // Пересчёт суммы весов.
         double sum = 0.0;
         for (const auto& t : treeEdges) sum += t.weight;
         if (sum != totalWeight) return false;

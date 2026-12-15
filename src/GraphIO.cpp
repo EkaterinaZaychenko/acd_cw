@@ -86,8 +86,6 @@ namespace kruskal {
             const int u = parseInt(tu);
             const int v = parseInt(take("v"));
             const double w = parseDouble(take("weight"));
-            // Валидацию (петли, диапазон, кратность) делает конструктор Graph,
-            // но номер строки знаем только мы - проверяем здесь ради диагностики.
             if (u == v)
                 throw GraphFormatError("line " + std::to_string(tu.line) +
                     ": loop {" + std::to_string(u) + "," + std::to_string(v) + "}");

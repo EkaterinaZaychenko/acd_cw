@@ -21,9 +21,6 @@ namespace kruskal {
     Graph::Graph(int n, std::vector<Edge> edges) : n_(n), edges_(std::move(edges)) {
         if (n < 0) throw std::invalid_argument("Graph: negative vertex count");
         for (const auto& e : edges_) validateEdge(e.u, e.v);
-        // кратные рёбра и петли с одинаковыми концами уже запрещены validateEdge;
-        // дубликаты {u,v,w1}/{u,v,w2} разрешены (разные веса - разные рёбра в мультимножестве?
-        // нет: по определению E - множество пар, кратных рёбер нет). Проверим уникальность пар:
         auto tmp = edges_;
         for (auto& e : tmp) { if (e.u > e.v) std::swap(e.u, e.v); }
         std::sort(tmp.begin(), tmp.end(), [](const Edge& a, const Edge& b) {
@@ -36,16 +33,15 @@ namespace kruskal {
                     std::to_string(tmp[i].v) + "}");
     }
 
-    // Rule of Five: реализуем вручную для наглядности семантики.
     Graph::Graph(const Graph& other) : n_(other.n_), edges_(other.edges_) {}
 
     Graph::Graph(Graph&& other) noexcept
         : n_(other.n_), edges_(std::move(other.edges_)) {
-        other.n_ = 0;   // moved-from состояние: валидный пустой граф
+        other.n_ = 0; 
     }
 
     Graph& Graph::operator=(const Graph& other) {
-        if (this != &other) {             // защита от самоприсваивания
+        if (this != &other) {
             n_ = other.n_;
             edges_ = other.edges_;
         }
@@ -63,7 +59,6 @@ namespace kruskal {
 
     Graph::~Graph() = default;
 
-    // ---------- модификаторы ----------
 
     void Graph::validateEdge(int u, int v) const {
         if (u == v)
@@ -76,7 +71,6 @@ namespace kruskal {
 
     void Graph::addEdge(int u, int v, double weight) {
         validateEdge(u, v);
-        // проверка на кратное ребро (та же пара концов уже есть)
         const int lo = u < v ? u : v, hi = u < v ? v : u;
         for (const auto& e : edges_) {
             const int elo = e.u < e.v ? e.u : e.v, ehi = e.u < e.v ? e.v : e.u;
@@ -97,7 +91,6 @@ namespace kruskal {
 
     void Graph::clear() { edges_.clear(); }
 
-    // ---------- наблюдатели ----------
 
     int  Graph::vertexCount() const noexcept { return n_; }
     int  Graph::edgeCount()   const noexcept { return static_cast<int>(edges_.size()); }
@@ -105,11 +98,9 @@ namespace kruskal {
     const std::vector<Edge>& Graph::edges() const noexcept { return edges_; }
 
     std::size_t Graph::memoryBytes() const noexcept {
-        // сам объект + capacity вектора рёбер (реальное占用ное, не size)
         return sizeof(Graph) + edges_.capacity() * Edge::memoryBytes();
     }
 
-    // ---------- вывод ----------
 
     std::ostream& operator<<(std::ostream& os, const Graph& g) {
         os << "Graph: n=" << g.vertexCount() << " m=" << g.edgeCount() << "\n";
@@ -118,20 +109,16 @@ namespace kruskal {
         return os;
     }
 
-    // ---------- АЛГОРИТМ КРАСКАЛА ----------
-// Жадная стратегия: рёбра по возрастанию веса; ребро берётся,
-// если соединяет РАЗНЫЕ компоненты (не создаёт цикл).
-// Сложность: O(m log m) на сортировку + O(m * alpha(n)) на DSU-проход.
     MSTResult Graph::kruskal() const {
         MSTResult result;
 
-        // Шаг 1. Копия + сортировка (замеряем отдельно).
+        // Шаг 1. Копия + сортировка
         std::vector<Edge> es = edges_;
         result.sortTimeMs = Timer::measure([&] {
             std::sort(es.begin(), es.end());
             });
 
-        // Шаг 2+3. DSU-проход (замеряем отдельно).
+        // Шаг 2+3. DSU-проход
         result.dsuTimeMs = Timer::measure([&] {
             DSU dsu(n_);
             for (const auto& e : es) {
