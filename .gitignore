@@ -1,0 +1,15 @@
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+CTestTestfile.cmake
+*.o
+*.d
+*.obj
+*.exe
+main
+main.exe
+*.dot
+*.png
+*.tmp
