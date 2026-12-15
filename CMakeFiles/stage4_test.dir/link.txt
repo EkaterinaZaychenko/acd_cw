@@ -1,1 +1,0 @@
-/usr/sbin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/stage4_test.dir/link.d CMakeFiles/stage4_test.dir/tests/stage4_test.cpp.o -o stage4_test  libkruskal_core.a

@@ -1,8 +1,0 @@
-/home/cfl3x/study/aisd/acd_cw/CMakeFiles/kruskal_core.dir
-/home/cfl3x/study/aisd/acd_cw/CMakeFiles/stage4_test.dir
-/home/cfl3x/study/aisd/acd_cw/CMakeFiles/stage5_test.dir
-/home/cfl3x/study/aisd/acd_cw/CMakeFiles/stage6_test.dir
-/home/cfl3x/study/aisd/acd_cw/CMakeFiles/main.dir
-/home/cfl3x/study/aisd/acd_cw/CMakeFiles/test.dir
-/home/cfl3x/study/aisd/acd_cw/CMakeFiles/edit_cache.dir
-/home/cfl3x/study/aisd/acd_cw/CMakeFiles/rebuild_cache.dir

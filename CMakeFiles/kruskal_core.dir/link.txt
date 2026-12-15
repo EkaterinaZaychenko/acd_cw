@@ -1,2 +1,0 @@
-/usr/sbin/ar qc libkruskal_core.a CMakeFiles/kruskal_core.dir/src/DSU.cpp.o CMakeFiles/kruskal_core.dir/src/Graph.cpp.o CMakeFiles/kruskal_core.dir/src/MSTResult.cpp.o CMakeFiles/kruskal_core.dir/src/GraphIO.cpp.o CMakeFiles/kruskal_core.dir/src/Generator.cpp.o
-/usr/sbin/ranlib libkruskal_core.a
